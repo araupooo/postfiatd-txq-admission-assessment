@@ -1,0 +1,20 @@
+case=admit fee=100 result=ACCEPT queued
+case=queue-full fee=60 capacity=4 result=REJECT queue-full
+case=displace fee=200 result=ACCEPT displaced fee=70
+queue-order=E:200,A:100,B:90,C:80
+case=per-account-cap seq=11 cap=10 result=REJECT per-account-cap
+case=sequence-order seqs=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10] result=ACCEPT ordered
+case=retry-low-fee fee=120 required=150 result=REJECT retry-fee
+case=retry-escalated fee=200 required=150 result=ACCEPT retry
+case=manifest-tamper recorded=63fad691fa84485477879072745c4b36106ad2d80659a386b11984a1cbed4c10 actual=0c30278ebb916a330468139bda4b1bdf1aeff35a7e12876e6c2131e9739fbda3 result=ABORT before-regeneration
+case=manifest-valid actual=63fad691fa84485477879072745c4b36106ad2d80659a386b11984a1cbed4c10 result=ACCEPT manifest-ok
+result case=admit final=ACCEPT queued expected=ACCEPT queued
+result case=displace final=ACCEPT displaced fee=70 expected=ACCEPT displaced fee=70
+result case=manifest-tamper final=ABORT before-regeneration expected=ABORT before-regeneration
+result case=manifest-valid final=ACCEPT manifest-ok expected=ACCEPT manifest-ok
+result case=per-account-cap final=REJECT per-account-cap expected=REJECT per-account-cap
+result case=queue-full final=REJECT queue-full expected=REJECT queue-full
+result case=retry-escalated final=ACCEPT retry expected=ACCEPT retry
+result case=retry-low-fee final=REJECT retry-fee expected=REJECT retry-fee
+result case=sequence-order final=ACCEPT ordered expected=ACCEPT ordered
+harness=PASS
